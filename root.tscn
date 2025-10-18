@@ -1,0 +1,153 @@
+[gd_scene load_steps=11 format=3 uid="uid://u7gdto8y75cu"]
+
+[ext_resource type="Script" uid="uid://vqcok2et2unk" path="res://root.gd" id="1_pq8q7"]
+
+[sub_resource type="Curve2D" id="Curve2D_vho56"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1152, 0, 0, 0, 0, 0, 1152, 648, 0, 0, 0, 0, 0, 648, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1152, 0)
+}
+point_count = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vho56"]
+bg_color = Color(0.27, 0.27, 0.27, 0.60784316)
+border_width_top = 1170
+border_color = Color(0.47, 0.47, 0.47, 0.654902)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq8q7"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 40.0
+bg_color = Color(0, 0, 0, 0.2509804)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_pq8q7"]
+font_color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pyidc"]
+font_size = 30
+font_color = Color(0.87, 0.87, 0.87, 0.91764706)
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vho56"]
+font_size = 56
+shadow_size = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyidc"]
+bg_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 120
+corner_radius_top_right = 120
+corner_radius_bottom_right = 120
+corner_radius_bottom_left = 120
+expand_margin_left = 20.0
+expand_margin_top = 70.0
+expand_margin_right = 20.0
+expand_margin_bottom = 70.0
+shadow_color = Color(1, 1, 1, 0.07450981)
+shadow_size = 90
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pq8q7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vvh5c"]
+font_size = 22
+font_color = Color(0.86, 0.86, 0.86, 0.76862746)
+
+[node name="Root" type="Node"]
+script = ExtResource("1_pq8q7")
+
+[node name="SpawnPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_vho56")
+
+[node name="SpawnLocation" type="PathFollow2D" parent="SpawnPath"]
+position = Vector2(1152, 0)
+rotation = 1.5707964
+
+[node name="BallSpawnTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="ScoreTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 69.0
+offset_bottom = 23.0
+text = "SCORE: 0"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vho56")
+
+[node name="Tip" type="Label" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -233.0
+offset_top = -68.0
+offset_right = 233.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pq8q7")
+text = "Tip: Don't let the balls touch the mouse cursor"
+label_settings = SubResource("LabelSettings_pq8q7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = -110.5
+offset_right = 172.0
+offset_bottom = 110.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FinalScoreLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Final Score: 0"
+label_settings = SubResource("LabelSettings_pyidc")
+horizontal_alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+show_behind_parent = true
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_vho56")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="background" type="Panel" parent="CanvasLayer/VBoxContainer/GameOverLabel"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pyidc")
+
+[node name="GameOverLabel2" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pq8q7")
+text = "Click anywhere to restart"
+label_settings = SubResource("LabelSettings_vvh5c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="BallSpawnTimer" to="." method="_on_ball_spawn_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
